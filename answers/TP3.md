@@ -1,0 +1,2 @@
+Q1/ Lorsque je remplace la valeur du champ caché status par sleeping avec les outils de développement, puis que je clique sur le bouton, Laravel refuse la modification.
+Le message d'erreur affiché est : The selected status is invalid.
