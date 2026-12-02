@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
+use Illuminate\Validation\Rule;
+use Illuminate\Http\Request;
 
 class TicketController extends Controller
 {
@@ -12,12 +14,26 @@ class TicketController extends Controller
 
         return view('tickets.index', ['tickets' => $tickets]);
     }
+
     public function show(Ticket $ticket)
-{
-    return view('tickets.show', ['ticket' => $ticket]);
-}
-public function create(){
-    return view('tickets.create', ['topics' => Ticket::TOPICS]);
+    {
+        return view('tickets.show', ['ticket' => $ticket]);
     }
 
+    public function create()
+    {
+        return view('tickets.create', ['topics' => Ticket::TOPICS]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:50'],
+            'topic' => ['required', Rule::in(Ticket::TOPICS)],
+            'description' => ['nullable', 'string', 'max:500'],
+        ]);
+        Ticket::create($validated);
+
+        return redirect()->route('tickets.index')->with('message', 'You are in the queue!');
+    }
 }
