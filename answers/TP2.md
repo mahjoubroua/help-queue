@@ -9,3 +9,20 @@ Q5: 1/ The name field is required.,The topic field is required.
 3/Laravel utilise la fonction old() pour conserver les données déjà saisies et éviter à l'utilisateur de remplir à nouveau les champs.
 Q6: il vérifie la  valeur côté serveur et la refuse parce qu'elle ne fait pas partie des valeurs autorisées dans Ticket::TOPICS
 Q7: <input type="hidden" name="_token" value="..."> Le champ _token assure la sécurité contre les attaques CSRF, tandis que le champ _method permet de supprimer un ticket en utilisant la méthode HTTP DELETE.
+7.1/
+  GET|HEAD   tickets .......................................................... tickets.index › TicketController@index
+  POST       tickets .......................................................... tickets.store › TicketController@store
+  GET|HEAD   tickets/create ................................................. tickets.create › TicketController@create
+  GET|HEAD   tickets/{ticket} ................................................... tickets.show › TicketController@show
+  DELETE     tickets/{ticket} ............................................. tickets.destroy › TicketController@destroy
+
+                                                                                                    Showing [5] routes
+Q8: 
+  GET|HEAD   tickets .......................................................... tickets.index › TicketController@index
+  POST       tickets .......................................................... tickets.store › TicketController@store
+  GET|HEAD   tickets/create ................................................. tickets.create › TicketController@create
+  GET|HEAD   tickets/{ticket} ................................................... tickets.show › TicketController@show
+  DELETE     tickets/{ticket} ............................................. tickets.destroy › TicketController@destroy
+
+                                                                                                    Showing [5] routes
+Le code des routes est devenu plus court et plus simple. Route::resource() permet de créer automatiquement les routes CRUD d'une application. Il simplifie le code, évite les répétitions et facilite la maintenance du projet.
