@@ -9,9 +9,9 @@
 <span class="topic">{{ $ticket->topic }}</span>
 <p>{{ $ticket->description }}</p>
 </article>
+<a href="{{ route('tickets.show', $ticket) }}">Details</a>
+
 @empty
 <p>Nobody is waiting.</p>
 @endforelse
 @endsection
-Ticket::create(['name' => 'roua', 'topic' => 'Git', 'description' => 'My push is
-rejected']);
