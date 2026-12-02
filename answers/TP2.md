@@ -26,3 +26,8 @@ Q8:
 
                                                                                                     Showing [5] routes
 Le code des routes est devenu plus court et plus simple. Route::resource() permet de créer automatiquement les routes CRUD d'une application. Il simplifie le code, évite les répétitions et facilite la maintenance du projet.
+Questions de fin de TP:
+1-Parce que Laravel examine les routes de haut en bas.
+2-Sans @csrf, Laravel affiche généralement une erreur :419 – Page Expired
+Le jeton CSRF permet de vérifier que la requête provient d'un formulaire légitime.
+3-Parce que les utilisateurs peuvent modifier les données du formulaire avec les outils de développement du navigateur.
