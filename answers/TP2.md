@@ -4,3 +4,7 @@ cherché le ticket [public function show(Ticket $ticket)]
 Q3: une erreur 404 (ticket introuvable), car il cherche un ticket ayant l'identifiant create
 Q4:Après avoir supprimé temporairement la ligne @csrf du formulaire et envoyé les données, Laravel affiche une erreur :
 Erreur 419 – Page Expired ,@csrf est indispensable dans les formulaires Laravel utilisant les méthodes POST, PUT, PATCH ou DELETE. Elle permet de renforcer la sécurité de l'application contre les attaques CSRF.
+Q5: 1/ The name field is required.,The topic field is required.
+2/ The topic field is required.
+3/Laravel utilise la fonction old() pour conserver les données déjà saisies et éviter à l'utilisateur de remplir à nouveau les champs.
+Q6: il vérifie la  valeur côté serveur et la refuse parce qu'elle ne fait pas partie des valeurs autorisées dans Ticket::TOPICS
