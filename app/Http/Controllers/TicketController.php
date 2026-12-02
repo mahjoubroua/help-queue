@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
-use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TicketController extends Controller
 {
@@ -35,5 +35,12 @@ class TicketController extends Controller
         Ticket::create($validated);
 
         return redirect()->route('tickets.index')->with('message', 'You are in the queue!');
+    }
+
+    public function destroy(Ticket $ticket)
+    {
+        $ticket->delete();
+
+        return redirect()->route('tickets.index')->with('message', 'Ticket removed.');
     }
 }
