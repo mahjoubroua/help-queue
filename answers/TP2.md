@@ -1,0 +1,1 @@
+Q1: non pas les meme nom de tickets  car en utilise le "fake()" ce sont des fake data
